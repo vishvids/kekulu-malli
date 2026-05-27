@@ -1,0 +1,858 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kakulu Malli | Premium Fresh Mushrooms & Dehydrated Delicacies</title>
+    <!-- Favicon: Inline SVG matches Kakulu Malli logo immediately (works offline and locally!) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231A3C34'/%3E%3Cg transform='translate%284, 4%29'%3E%3Cpath d='M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 3.5 1 8c-.6 2.7-2.6 4-5 4C13 14 11.5 13 11 12.5C11 15 13 17 14 18c.5.5-.5 1.5-1 2c-.6.6-1.4.3-2 0Z' fill='none' stroke='%23F9D423' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M9 22c1.7-1 3-3 4-5' fill='none' stroke='%23F9D423' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3C/svg%3E" />
+    <link rel="shortcut icon" href="./favicon.png" type="image/png" />
+    <link rel="alternate icon" href="./favicon.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons script -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="./src/index.css" />
+    <!-- Tailwind Play CDN for immediate styles when downloaded and run directly -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "system-ui", "-apple-system", "sans-serif"],
+              display: ["Space Grotesk", "system-ui", "sans-serif"],
+            }
+          }
+        }
+      }
+    </script>
+  </head>
+  <body class="bg-[#FAF9F6] text-stone-800 antialiased selection:bg-emerald-100 selection:text-emerald-950 font-sans min-h-screen flex flex-col justify-between pt-28">
+
+    <!-- 1. HEADER & NAVIGATION -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-[#FAF9F6]/90 backdrop-blur-md border-b border-[#1A3C34]/10 h-20 flex items-center">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex justify-between items-center">
+        
+        <!-- Logo -->
+        <div class="flex-shrink-0 flex items-center gap-2.5">
+          <div data-nav="home" class="group cursor-pointer flex items-center gap-2">
+            <div class="relative bg-[#1A3C34] text-[#F9D423] p-2.5 rounded-xl shadow-inner group-hover:scale-105 transition-transform duration-300 flex items-center justify-center">
+              <i data-lucide="leaf" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <span class="font-display text-2xl font-black tracking-tighter text-[#1A3C34] block leading-none">
+                KAKULU MALLI
+              </span>
+              <span class="text-[9px] uppercase tracking-widest text-[#D4A373] font-bold font-mono" data-translate="pureNaturalTaste">
+                Pure Natural Taste
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Desktop Links -->
+        <div class="hidden md:flex items-center space-x-8">
+          <button data-nav="home" class="nav-link font-sans text-xs font-bold uppercase tracking-widest py-2 px-1 relative transition-colors duration-200 cursor-pointer text-[#1A3C34]">
+            <span data-translate="navHome">Home</span>
+            <span class="active-indicator absolute bottom-0 left-0 right-0 h-0.5 bg-[#1A3C34] rounded-full"></span>
+          </button>
+          <button data-nav="products" class="nav-link font-sans text-xs font-bold uppercase tracking-widest py-2 px-1 relative transition-colors duration-200 cursor-pointer text-[#1A3C34]/40 hover:text-[#1A3C34]">
+            <span data-translate="navProducts">Products</span>
+            <span class="active-indicator absolute bottom-0 left-0 right-0 h-0.5 bg-[#1A3C34] rounded-full hidden"></span>
+          </button>
+          <button data-nav="about" class="nav-link font-sans text-xs font-bold uppercase tracking-widest py-2 px-1 relative transition-colors duration-200 cursor-pointer text-[#1A3C34]/40 hover:text-[#1A3C34]">
+            <span data-translate="navAbout">About Us</span>
+            <span class="active-indicator absolute bottom-0 left-0 right-0 h-0.5 bg-[#1A3C34] rounded-full hidden"></span>
+          </button>
+          <button data-nav="contact" class="nav-link font-sans text-xs font-bold uppercase tracking-widest py-2 px-1 relative transition-colors duration-200 cursor-pointer text-[#1A3C34]/40 hover:text-[#1A3C34]">
+            <span data-translate="navContact">Contact Us</span>
+            <span class="active-indicator absolute bottom-0 left-0 right-0 h-0.5 bg-[#1A3C34] rounded-full hidden"></span>
+          </button>
+
+          <!-- Language Selector -->
+          <div class="flex items-center gap-1 border border-[#1A3C34]/15 p-1 bg-[#F9F7F2] rounded-none">
+            <button id="lang-btn-en" class="px-2.5 py-1 text-[10px] uppercase font-black tracking-widest transition-all cursor-pointer bg-[#1A3C34] text-[#FAF9F6] shadow-sm">
+              EN
+            </button>
+            <button id="lang-btn-si" class="px-2.5 py-1 text-[10px] uppercase font-black tracking-widest transition-all cursor-pointer text-[#1A3C34]/60 hover:text-[#1A3C34]">
+              සිං
+            </button>
+          </div>
+
+          <!-- Float Order btn -->
+          <a href="https://pickme.lk/services/food/#" target="_blank" rel="noopener noreferrer" class="bg-[#1A3C34] hover:bg-[#2A4D45] text-[#FAF9F6] font-bold text-xs uppercase tracking-widest py-3 px-5 rounded-none flex items-center gap-2 transition duration-200 shadow-sm">
+            <i data-lucide="shopping-bag" class="w-3.5 h-3.5"></i>
+            <span data-translate="orderOnPickMe">Order on PickMe</span>
+          </a>
+        </div>
+
+        <!-- Mobile triggers -->
+        <div class="flex items-center space-x-3 md:hidden">
+          <button id="mobile-lang-btn" class="bg-[#F9F7F2] text-[#1A3C34] p-2.5 rounded-md border border-[#1A3C34]/15 flex items-center justify-center gap-1 text-[10px] font-black uppercase tracking-wider cursor-pointer">
+            <i data-lucide="globe" class="w-3.5 h-3.5"></i>
+            <span id="mobile-lang-text">SI</span>
+          </button>
+
+          <a href="https://pickme.lk/services/food/#" target="_blank" rel="noopener noreferrer" class="bg-[#F9D423] text-[#1A3C34] p-2.5 rounded-md relative flex items-center" aria-label="Order on PickMe Food">
+            <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+          </a>
+
+          <button id="mobile-menu-toggle" class="text-[#1A3C34] hover:text-[#2A4D45] p-2 rounded-lg cursor-pointer flex items-center justify-center" aria-label="Toggle menu">
+            <i data-lucide="menu" id="mobile-menu-icon" class="w-6 h-6"></i>
+          </button>
+        </div>
+
+      </div>
+    </nav>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-drawer" class="hidden md:hidden fixed top-20 left-0 right-0 bg-[#FAF9F6] border-b border-[#1A3C34]/10 shadow-lg px-4 pt-2 pb-6 space-y-4 z-40">
+      <div class="space-y-1">
+        <button data-nav="home" class="mobile-nav-link text-left w-full block font-sans text-xs font-black uppercase tracking-widest py-3 px-4 rounded-none bg-[#1A3C34] text-[#FAF9F6]">
+          <span data-translate="navHome">Home</span>
+        </button>
+        <button data-nav="products" class="mobile-nav-link text-left w-full block font-sans text-xs font-black uppercase tracking-widest py-3 px-4 rounded-none text-[#1A3C34] hover:bg-[#1A3C34]/5">
+          <span data-translate="navProducts">Products</span>
+        </button>
+        <button data-nav="about" class="mobile-nav-link text-left w-full block font-sans text-xs font-black uppercase tracking-widest py-3 px-4 rounded-none text-[#1A3C34] hover:bg-[#1A3C34]/5">
+          <span data-translate="navAbout">About Us</span>
+        </button>
+        <button data-nav="contact" class="mobile-nav-link text-left w-full block font-sans text-xs font-black uppercase tracking-widest py-3 px-4 rounded-none text-[#1A3C34] hover:bg-[#1A3C34]/5">
+          <span data-translate="navContact">Contact Us</span>
+        </button>
+      </div>
+
+      <div class="pt-4 border-t border-[#1A3C34]/10">
+        <a href="https://pickme.lk/services/food/#" target="_blank" rel="noopener noreferrer" class="w-full bg-[#1A3C34] hover:bg-[#2A4D45] text-white font-black text-xs uppercase tracking-widest py-3.5 px-4 rounded-none flex items-center justify-center gap-2 transition duration-200">
+          <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+          <span data-translate="orderOnPickMeFood">Order on PickMe Food</span>
+        </a>
+      </div>
+    </div>
+
+
+    <!-- 2. MAIN AMBIENT CANVAS BODY -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 w-full mt-4">
+
+      <!-- ==================== HOME SECTION ==================== -->
+      <div id="sec-home" class="section-container space-y-20 py-2">
+        
+        <!-- Hero Block -->
+        <section class="relative rounded-none overflow-hidden bg-[#1A3C34] text-white p-8 md:p-16 lg:p-20 border border-[#1A3C34]">
+          <div class="absolute inset-0 bg-[#FAF9F6]/5 pointer-events-none"></div>
+          <div class="md:max-w-2xl relative z-10 space-y-6">
+            <div class="inline-flex items-center gap-1.5 bg-[#FAF9F6]/10 border border-[#FAF9F6]/20 px-4 py-1.5 rounded-none text-[10px] font-bold text-[#D4A373] tracking-widest uppercase font-mono shadow-sm">
+              <i data-lucide="sparkles" class="w-3 h-3"></i>
+              <span data-translate="guaranteedPremium">Guaranteed Premium quality</span>
+            </div>
+            
+            <h1 class="font-display text-5xl sm:text-7xl lg:text-[100px] font-black leading-[0.85] tracking-tighter mb-8 uppercase text-white">
+              <span data-translate="heroBannerTextPart1">PURE</span><br/>
+              <span class="text-[#D4A373]" data-translate="heroBannerTextPart2">NATURAL</span><br/>
+              <span data-translate="heroBannerTextPart3">TASTE.</span>
+            </h1>
+            
+            <p class="font-sans text-stone-300 text-base md:text-lg leading-relaxed font-normal" data-translate="heroDescription">
+              Elite climate-controlled Fresh White Mushrooms, machine-dehydrated local tropical crops, and crispy hand-seasoned snacks delivered straight from nature to your gourmet Sri Lankan kitchen.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-4 pt-4">
+              <button data-nav="products" class="bg-[#D4A373] hover:bg-[#c39362] active:scale-98 transition text-[#1A3C34] font-black uppercase tracking-widest px-8 py-4 rounded-none flex items-center justify-center gap-2 text-xs shadow-md cursor-pointer">
+                <span data-translate="exploreAllItems">Explore All Items</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+              <a href="https://pickme.lk/services/food/#" target="_blank" rel="noopener noreferrer" class="bg-transparent hover:bg-white/10 border border-white/30 active:scale-98 transition text-white font-bold uppercase tracking-widest px-8 py-4 rounded-none flex items-center justify-center gap-2 text-xs">
+                <span data-translate="orderViaPickMe">Order via PickMe</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Floating Badge -->
+          <div class="absolute bottom-6 right-6 lg:right-16 lg:bottom-16 hidden md:block">
+            <div class="bg-[#FAF9F6] text-[#1A3C34] p-6 rounded-none shadow-2xl border border-[#1A3C34]/15 max-w-[240px] text-left transform rotate-2 hover:rotate-0 transition duration-300">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="bg-[#1A3C34] text-[#FAF9F6] text-[9px] font-bold font-mono px-2 py-0.5 rounded-none" data-translate="pure100">100% PURE</span>
+                <span class="text-[#D4A373] flex"><i data-lucide="sun" class="w-3 h-3 fill-current"></i></span>
+              </div>
+              <p class="font-display font-black text-sm text-stone-900 leading-tight" data-translate="noAddedSugars">No Added Sugars or Preservatives</p>
+              <p class="text-xs text-[#4A5D4E] mt-1" data-translate="noAddedSugarsDesc">Processed using certified clean food dehydration machines to preserve natural sweet aromas and cellular structural vitamins.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Core Pillars -->
+        <section class="space-y-10">
+          <div class="text-center max-w-xl mx-auto space-y-3">
+            <span class="text-[#D4A373] text-xs font-bold uppercase tracking-widest font-mono" data-translate="valPropTagline">01. Forest to Table</span>
+            <h2 class="font-display text-4xl font-black tracking-tighter text-[#1A3C34] uppercase" data-translate="valPropTitle">CRAFTING NATURE'S BEST</h2>
+            <p class="text-[#4A5D4E] text-sm" data-translate="valPropDesc">At Kakulu Malli, we marry traditional Sri Lankan harvesting heritage with state-of-the-art hygiene standards.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="bg-[#F9F7F2] p-8 rounded-none border border-[#1A3C34]/10 shadow-sm hover:shadow-md transition space-y-4">
+              <div class="bg-[#1A3C34] text-[#F9D423] p-4 rounded-none w-fit flex items-center justify-center">
+                <i data-lucide="leaf" class="w-6 h-6"></i>
+              </div>
+              <h3 class="font-display font-black text-xl text-[#1A3C34] uppercase tracking-tight" data-translate="valProp1Title">100% Organic Substrates</h3>
+              <p class="text-[#4A5D4E] text-sm leading-relaxed" data-translate="valProp1Desc">Our mushrooms are bred on natural organic substrates and compost with zero artificial growth hormones or chemical pesticides.</p>
+            </div>
+
+            <div class="bg-[#F9F7F2] p-8 rounded-none border border-[#1A3C34]/10 shadow-sm hover:shadow-md transition space-y-4">
+              <div class="bg-[#1A3C34] text-[#F9D423] p-4 rounded-none w-fit flex items-center justify-center">
+                <i data-lucide="sun" class="w-6 h-6"></i>
+              </div>
+              <h3 class="font-display font-black text-xl text-[#1A3C34] uppercase tracking-tight" data-translate="valProp2Title">Machine Dehydration</h3>
+              <p class="text-[#4A5D4E] text-sm leading-relaxed" data-translate="valProp2Desc">Mangoes, breadfruit (del), and jack segments are carefully sliced and dehydrated in pure chambers utilizing gentle food dehydrator machinery for concentrated punchy flavor.</p>
+            </div>
+
+            <div class="bg-[#F9F7F2] p-8 rounded-none border border-[#1A3C34]/10 shadow-sm hover:shadow-md transition space-y-4">
+              <div class="bg-[#1A3C34] text-[#F9D423] p-4 rounded-none w-fit flex items-center justify-center">
+                <i data-lucide="shield-check" class="w-6 h-6"></i>
+              </div>
+              <h3 class="font-display font-black text-xl text-[#1A3C34] uppercase tracking-tight" data-translate="valProp3Title">Strict Hygiene Standards</h3>
+              <p class="text-[#4A5D4E] text-sm leading-relaxed" data-translate="valProp3Desc">Every package is thoroughly washed, sliced, and sealed under expert clean-room conditions, keeping out contaminants and guaranteeing pristine shelf life.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Featured Products -->
+        <section class="space-y-10">
+          <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4 border-b border-[#1A3C34]/10 pb-6">
+            <div>
+              <span class="text-xs uppercase tracking-widest text-[#D4A373] font-black font-mono" data-translate="featuredTagline">02. Selected Favorites</span>
+              <h2 class="font-display text-4xl font-black tracking-tighter text-[#1A3C34] mt-1 uppercase" data-translate="featuredTitle">CUSTOMER FAVORITES</h2>
+            </div>
+            <button data-nav="products" class="text-[#1A3C34] font-bold uppercase tracking-widest hover:text-[#2A4D45] flex items-center gap-1.5 group text-xs transition cursor-pointer">
+              <span data-translate="seeFullCatalog">See full catalog</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+            </button>
+          </div>
+
+          <div id="featured-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Dynamic featured cards loaded from JS -->
+          </div>
+        </section>
+
+        <!-- PickMe Food callout -->
+        <section class="bg-[#F9D423] rounded-none p-8 md:p-12 text-stone-950 flex flex-col lg:flex-row items-center gap-8 justify-between border border-[#1A3C34]/10">
+          <div class="space-y-4 max-w-xl text-center lg:text-left">
+            <span class="bg-stone-950 text-white text-[9px] font-black tracking-widest uppercase px-3 py-1 shadow-sm inline-block" data-translate="pickMeCarrierTagline">
+              03. Instant Sri Lankan Express
+            </span>
+            <h2 class="font-display text-3xl md:text-4xl font-black tracking-tighter text-stone-950 leading-none" data-translate="pickMeCarrierTitle">
+              CRAVING FRESHNESS? ORDER ON PICKME FOOD!
+            </h2>
+            <p class="text-stone-800 text-sm leading-relaxed" data-translate="pickMeCarrierDesc">
+              No endless wait times. We have collaborated with PickMe Food Sri Lanka so our delicious organic culinary items go from packaging bins straight to your curry pan within minutes.
+            </p>
+          </div>
+          <button id="home-guide-trigger" class="bg-stone-950 hover:bg-stone-850 active:scale-98 transition text-white text-xs font-bold uppercase tracking-widest px-8 py-4 rounded-none flex items-center gap-2 justify-center shrink-0 shadow-lg cursor-pointer">
+            <span data-translate="pickMeGuideBtn">PickMe Guide</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </button>
+        </section>
+
+        <!-- Customer Review -->
+        <section class="bg-[#F9F7F2] p-8 md:p-12 rounded-none border border-[#1A3C34]/10 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+          <div class="md:col-span-4 flex justify-center">
+            <div class="relative w-40 h-40 bg-white rounded-none flex items-center justify-center border-4 border-[#1A3C34]/10 shadow-md">
+              <svg viewBox="0 0 100 100" class="w-4/5 h-4/5 text-[#1A3C34]" fill="currentColor">
+                <path d="M50 15c-19.33 0-35 15.67-35 35s15.67 35 35 35 35-15.67 35-35-15.67-35-35-35zm0 9c5.52 0 10 4.48 10 10s-4.48 10-10 10-10-4.48-10-10 4.48-10 10-10zm0 41c-13.31 0-24.59-8.49-28.71-20.33 1.48-5.32 6.32-9.67 12.71-9.67h32c6.39 0 11.23 4.35 12.71 9.67-4.12 11.84-15.4 20.33-28.71 20.33z" />
+              </svg>
+              <div class="absolute bottom-2 right-2 bg-[#F9D423] text-stone-950 px-2.5 py-0.5 rounded-none text-[9px] font-black flex items-center gap-1 border border-stone-900/10">
+                <i data-lucide="star" class="w-2.5 h-2.5 fill-current"></i>
+                <span data-translate="reviewBadge">5.0 REVIEW</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="md:col-span-8 space-y-4">
+            <div class="flex text-[#D4A373] gap-0.5">
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            </div>
+            <blockquote class="text-stone-850 italic text-base md:text-lg leading-relaxed" data-translate="reviewQuote">
+              "Kakulu Malli's Dehydrated Del (Breadfruit) is an absolute game-changer. My family loves breadfruit curry, but it is impossible to buy fresh and peel during the off-season. Rehydrating Kakulu Malli's Del took less than 20 minutes, and the flavor in our coconut gravy was absolutely creamy and pristine. Super easy to order on PickMe!"
+            </blockquote>
+            <div>
+              <cite class="font-extrabold text-[#1A3C34] uppercase tracking-wider not-italic block text-sm" data-translate="reviewerName">
+                Nisansala Jayasinghe
+              </cite>
+              <span class="text-[#4A5D4E] text-xs uppercase tracking-wide font-sans block mt-0.5" data-translate="reviewerTitle">Home Culinary Expert • Colombo, Sri Lanka</span>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+
+      <!-- ==================== PRODUCTS SECTION ==================== -->
+      <div id="sec-products" class="section-container space-y-12 hidden">
+        
+        <!-- Header -->
+        <div class="text-center md:text-left space-y-3">
+          <span class="text-xs uppercase tracking-widest text-[#D4A373] font-black font-mono" data-translate="prodHeaderTag">Premium Fresh and Dried Goods</span>
+          <h1 class="font-display text-4xl md:text-6xl font-black tracking-tighter text-[#1A3C34] uppercase" data-translate="prodHeaderTitle">Our Gourmet Catalog</h1>
+          <p class="text-[#4A5D4E] text-sm max-w-2xl leading-relaxed" data-translate="prodHeaderDesc">
+            Order 100% natural mushrooms cultivated organically, vacuum-sealed gourmet dehydrated fruits, traditional Del/Jack curries base, and Ambul banana snacks.
+          </p>
+        </div>
+
+        <!-- Filter tabs -->
+        <div class="flex flex-wrap gap-2 border-b border-[#1A3C34]/10 pb-4">
+          <button data-cat="all" class="cat-filter-btn px-5 py-2.5 text-xs font-bold uppercase tracking-widest rounded-none transition cursor-pointer border bg-[#1A3C34] text-[#FAF9F6] border-[#1A3C34] shadow-sm">
+            All Items
+          </button>
+          <button data-cat="mushrooms" class="cat-filter-btn px-5 py-2.5 text-xs font-bold uppercase tracking-widest rounded-none transition cursor-pointer border bg-white text-stone-600 hover:bg-stone-50 hover:text-stone-900 border-stone-200">
+            Fresh Mushrooms
+          </button>
+          <button data-cat="dehydrated" class="cat-filter-btn px-5 py-2.5 text-xs font-bold uppercase tracking-widest rounded-none transition cursor-pointer border bg-white text-stone-600 hover:bg-stone-50 hover:text-stone-900 border-stone-200">
+            Dehydrated Specials
+          </button>
+          <button data-cat="snacks" class="cat-filter-btn px-5 py-2.5 text-xs font-bold uppercase tracking-widest rounded-none transition cursor-pointer border bg-white text-stone-600 hover:bg-stone-50 hover:text-stone-900 border-stone-200">
+            Crispy Snacks
+          </button>
+        </div>
+
+        <!-- Grid -->
+        <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Dynamically generated product cards in javascript -->
+        </div>
+
+        <!-- Out of stock note disclaimer -->
+        <div class="bg-[#F9F7F2] rounded-none p-5 border border-[#1A3C34]/10 flex flex-col md:flex-row items-start gap-4">
+          <i data-lucide="alert-circle" class="text-[#D4A373] mt-1 shrink-0 w-5 h-5"></i>
+          <div>
+            <h5 class="font-black text-[#1A3C34] text-sm uppercase tracking-wider" data-translate="disclaimerTitle">PickMe Fresh Stock Disclaimer</h5>
+            <p class="text-xs text-[#4A5D4E] mt-1 leading-relaxed" data-translate="disclaimerDesc">
+              Kakulu Malli preserves strict seasonal freshness! If you find any item currently labeled as out-of-stock inside the PickMe Sri Lanka application, we might be dehydrating a fresh batch using our dehydration machines. Feel free to contact us via WhatsApp (+94 77 248 1902) for special advance orders or direct assistance!
+            </p>
+          </div>
+        </div>
+
+        <!-- PickMe Ordering Guide Inlined -->
+        <div class="pt-8 border-t border-stone-200">
+          <div class="bg-[#FAF9F6] border border-[#1A3C34]/10 rounded-none overflow-hidden shadow-sm" id="pickme-instructions-section">
+            <div class="bg-[#F9D423] text-stone-950 p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-6 border-b border-[#1A3C34]/10">
+              <div class="flex items-center gap-4">
+                <div class="bg-[#1A3C34] text-[#F9D423] font-black text-2xl tracking-tighter w-14 h-14 rounded-none flex items-center justify-center border border-[#1A3C34]/10 shadow-md select-none">
+                  Pick<span class="text-white">Me</span>
+                </div>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="bg-stone-900 text-white text-[9px] font-bold tracking-widest uppercase px-3 py-1 rounded-none font-mono" data-translate="carrierNo1">
+                      Sri Lanka's No. 1 Carrier
+                    </span>
+                  </div>
+                  <h3 class="font-display text-3xl font-black mt-1 text-stone-950 uppercase tracking-tight" data-translate="stepByStepTitle">Order via PickMe Food</h3>
+                </div>
+              </div>
+              <div class="text-center md:text-right">
+                <p class="text-xs font-black uppercase tracking-wider text-stone-900">Fresh Stock Available Daily</p>
+                <div class="flex items-center gap-1.5 mt-1.5 text-white font-extrabold bg-[#1A3C34] px-4 py-1.5 rounded-none text-[10px] uppercase tracking-widest border border-stone-900/10">
+                  <span class="relative flex h-2 w-2">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                  </span>
+                  <span data-translate="activeBannerNotes">Accepting Orders Now</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+              <div class="lg:col-span-7 space-y-6">
+                <h4 class="font-display font-black text-2xl text-[#1A3C34] uppercase tracking-tighter" data-translate="instructionsTitle">
+                  How to Place Your Order
+                </h4>
+
+                <div class="relative border-l-2 border-[#1A3C34]/10 pl-6 ml-3 space-y-8">
+                  <div class="relative">
+                    <div class="absolute -left-[35px] top-0 bg-[#1A3C34] text-white font-black text-xs w-6 h-6 rounded-none flex items-center justify-center border border-[#1A3C34]/10 shadow-sm">1</div>
+                    <h5 class="font-black text-[#1A3C34] text-sm uppercase tracking-wider flex items-center gap-2" data-translate="pickMeStep1Title">Open PickMe App</h5>
+                    <p class="text-[#4A5D4E] text-xs mt-1 leading-relaxed" data-translate="pickMeStep1Desc">Unlock your smartphone and launch the official PickMe application. Set your location marker to your delivery address in Sri Lanka (Colombo, Gampaha, Kandy, or surrounding suburbs).</p>
+                  </div>
+
+                  <div class="relative">
+                    <div class="absolute -left-[35px] top-0 bg-[#1A3C34] text-white font-black text-xs w-6 h-6 rounded-none flex items-center justify-center border border-[#1A3C34]/10 shadow-sm">2</div>
+                    <h5 class="font-black text-[#1A3C34] text-sm uppercase tracking-wider flex items-center gap-2" data-translate="pickMeStep2Title">Navigate to 'Food'</h5>
+                    <p class="text-[#4A5D4E] text-xs mt-1 leading-relaxed" data-translate="pickMeStep2Desc">Tap on the Food category tile on your application's homepage to access local culinary merchants and specialty markets.</p>
+                  </div>
+
+                  <div class="relative">
+                    <div class="absolute -left-[35px] top-0 bg-[#1A3C34] text-white font-black text-xs w-6 h-6 rounded-none flex items-center justify-center border border-[#1A3C34]/10 shadow-sm">3</div>
+                    <h5 class="font-black text-[#1A3C34] text-sm uppercase tracking-wider flex items-center gap-2" data-translate="pickMeStep3Title">Search for "Kakulu Malli"</h5>
+                    <p class="text-[#4A5D4E] text-xs mt-1 leading-relaxed" data-translate="pickMeStep3Desc">Type Kakulu Malli inside the search bar. Tap our merchant banner to launch our verified live-stock catalog.</p>
+                  </div>
+
+                  <div class="relative">
+                    <div class="absolute -left-[35px] top-0 bg-[#1A3C34] text-white font-black text-xs w-6 h-6 rounded-none flex items-center justify-center border border-[#1A3C34]/10 shadow-sm">4</div>
+                    <h5 class="font-black text-[#1A3C34] text-sm uppercase tracking-wider" data-translate="pickMeStep4Title">Select Options & Checkout</h5>
+                    <p class="text-[#4A5D4E] text-xs mt-1 leading-relaxed" data-translate="pickMeStep4Desc">Select your package size of choice, add items directly to your PickMe carriage, and click Place Order for door-to-door dispatch!</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Sidebar panel inside PickMe -->
+              <div class="lg:col-span-5 bg-white p-6 rounded-none border border-[#1A3C34]/10 flex flex-col justify-between space-y-6">
+                <div class="space-y-4">
+                  <span class="text-[9px] font-mono tracking-widest text-[#D4A373] font-bold uppercase block" data-translate="merchantStatus">Live Merchant Status</span>
+                  <h4 class="font-display font-black text-2xl text-[#1A3C34] uppercase tracking-tight leading-none" data-translate="merchantName">Kakulu Malli Sri Lanka</h4>
+                  <div class="space-y-3 pt-2">
+                    <div class="flex justify-between text-xs border-b border-stone-100 pb-2 gap-2">
+                      <span class="text-stone-400 shrink-0" data-translate="merchantTypeLabel">Merchant Type:</span>
+                      <span class="font-black text-[#1A3C34] uppercase text-right leading-tight" data-translate="merchantTypeVal">Gourmet Fresh & Dried Specialist</span>
+                    </div>
+                    <div class="flex justify-between text-xs border-b border-stone-100 pb-2 gap-2">
+                      <span class="text-stone-400 shrink-0" data-translate="dispatchLabel">Dispatch Speed:</span>
+                      <span class="font-black text-[#1A3C34] uppercase text-right leading-tight" data-translate="dispatchVal">Instant Express (15–40 mins)</span>
+                    </div>
+                    <div class="flex justify-between text-xs border-b border-stone-100 pb-2 gap-2">
+                      <span class="text-stone-400 shrink-0" data-translate="rangeLabel">Delivery Range:</span>
+                      <span class="font-black text-[#1A3C34] uppercase text-right leading-tight" data-translate="rangeVal">Colombo & Outskirts</span>
+                    </div>
+                    <div class="flex justify-between text-xs pb-2 gap-2">
+                      <span class="text-stone-400 shrink-0" data-translate="hoursLabel">Order Hours:</span>
+                      <span class="font-black text-[#1A3C34] text-right leading-tight" data-translate="hoursVal">8:00 AM – 8:00 PM Daily</span>
+                    </div>
+                  </div>
+
+                  <div class="bg-[#FAF9F6] p-4 border border-stone-200 text-xs text-[#4A5D4E] leading-relaxed" data-translate="skipPlanningNote">
+                    Skip the manual planning entirely! Our live stock, real-time prices, and fast dispatch routing are automatically synced directly inside the PickMe carrier app.
+                  </div>
+                </div>
+
+                <div class="space-y-3">
+                  <a href="https://pickme.lk/services/food/#" target="_blank" rel="noopener noreferrer" class="w-full bg-[#F9D423] hover:bg-[#ffe043] text-stone-950 font-black uppercase tracking-widest py-4 px-4 rounded-none flex items-center justify-center gap-2 text-xs shadow-md transition cursor-pointer border border-[#F9D423] text-center">
+                    <i data-lucide="shopping-bag" class="w-3.5 h-3.5"></i>
+                    <span data-translate="orderViaPickMeFood">ORDER NOW ON PICKME FOOD</span>
+                  </a>
+
+                  <div class="text-center">
+                    <span class="text-[10px] text-stone-400 uppercase font-mono tracking-wide" data-translate="needPhoneAssistance">
+                      Need phone assistance? Call +94 77 248 1902
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bottom ribbon banner -->
+            <div class="bg-[#1A3C34] text-white px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs">
+              <div class="flex items-center gap-2 font-mono text-[11px] text-[#F9D423]">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+                <span data-translate="instantColomboTag">INSTANT COLOMBO & GAMPAHA AREA DEPLOYMENTS</span>
+              </div>
+              <p class="text-stone-300 text-[11px]" data-translate="activeBannerRight">
+                Available right now on PickMe Food Sri Lanka search portal.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+
+      <!-- ==================== ABOUT SECTION ==================== -->
+      <div id="sec-about" class="section-container space-y-16 hidden">
+        
+        <!-- Story segment -->
+        <div class="text-center md:text-left space-y-3">
+          <span class="text-xs uppercase tracking-widest text-[#D4A373] font-black font-mono" id="about-tagline-si-en">
+            The Story of Kakulu Malli
+          </span>
+          <h1 class="font-display text-4xl md:text-6xl font-black tracking-tighter text-[#1A3C34] uppercase" id="about-title-si-en">
+            Connecting Hearts & Organic Soil
+          </h1>
+          <p class="text-[#4A5D4E] text-sm max-w-2xl leading-relaxed" id="about-desc-si-en">
+            How a Sri Lankan brothers' farm team modernized traditional preservation to keep chemical ripening & toxic preservatives far away from Colombo tables.
+          </p>
+        </div>
+
+        <!-- Sourcing grids -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div class="space-y-6">
+            <span class="text-xs font-bold uppercase tracking-widest text-[#D4A373] font-mono block" id="about-heritage-title-si-en">
+              Our Heritage
+            </span>
+            <h2 class="font-display text-3xl md:text-4xl font-black text-[#1A3C34] tracking-tighter uppercase leading-none" id="about-heritage-subtitle-si-en">
+              Nurturing Livelihoods & Traditional Delicacies
+            </h2>
+            <p class="text-[#4A5D4E] text-sm leading-relaxed" id="about-heritage-desc-si-en">
+              "Kakulu Malli" translates fondly in Sri Lanka as a warm family callout (younger brother). True to this playful yet grounded naming, we represent a close-knit group of agricultural enthusiasts and tech professionals based in Colombo who realized a modern food tragedy:
+            </p>
+            <p class="text-[#1A3C34] text-sm leading-relaxed font-bold uppercase tracking-wide" data-translate="aboutP1">
+              Sri Lanka boasts incredible seasonal delicacies like Del (Breadfruit) and Kos (Jack), but fresh-cutting is highly labor-intensive, sticky with sap, and has extremely brief harvest seasons.
+            </p>
+            <p class="text-[#4A5D4E] text-sm leading-relaxed" data-translate="aboutP2">
+              By harnessing hygienic growing tunnels for heavy yields of Fresh White Mushrooms, and pairing with high-tech, zero-added-sugar dehydrator machines, we are able to provide rural family-garden crops all year-round to city citizens via instant express services like PickMe Food.
+            </p>
+          </div>
+
+          <!-- Achievements grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 bg-[#F9F7F2] p-8 rounded-none border border-[#1A3C34]/10">
+            <div class="bg-white p-6 rounded-none border border-[#1A3C34]/10 shadow-sm space-y-2">
+              <div class="text-[#F9D423] p-2 bg-[#1A3C34] w-fit mb-2 flex justify-center items-center"><i data-lucide="award" class="w-5 h-5"></i></div>
+              <h4 class="font-display font-black text-sm tracking-tight text-[#1A3C34] uppercase" id="about-achievement1-title">
+                Premium Standards
+              </h4>
+              <p class="text-xs text-[#4A5D4E] leading-relaxed" id="about-achievement1-desc">
+                Every pack represents climate-monitored hygiene, double-sealed for absolute shelf confidence.
+              </p>
+            </div>
+
+            <div class="bg-white p-6 rounded-none border border-[#1A3C34]/10 shadow-sm space-y-2">
+              <div class="text-[#F9D423] p-2 bg-[#1A3C34] w-fit mb-2 flex justify-center items-center"><i data-lucide="leaf" class="w-5 h-5"></i></div>
+              <h4 class="font-display font-black text-sm tracking-tight text-[#1A3C34] uppercase" id="about-achievement2-title">
+                Empowering Farmers
+              </h4>
+              <p class="text-xs text-[#4A5D4E] leading-relaxed" id="about-achievement2-desc">
+                We source ripe jackfruit and seasonal breadfruits directly from home gardens, providing fair income channels.
+              </p>
+            </div>
+
+            <div class="bg-white p-6 rounded-none border border-[#1A3C34]/10 shadow-sm space-y-2">
+              <div class="text-[#F9D423] p-2 bg-[#1A3C34] w-fit mb-2 flex justify-center items-center"><i data-lucide="sun" class="w-5 h-5"></i></div>
+              <h4 class="font-display font-black text-sm tracking-tight text-[#1A3C34] uppercase" data-translate="card1Title">
+                Machine Dehydration
+              </h4>
+              <p class="text-xs text-[#4A5D4E] leading-relaxed" data-translate="card1Desc">
+                By drying gently inside mechanical food dehydrator equipment, we lock in original taste, nutrition, and vitamins safely.
+              </p>
+            </div>
+
+            <div class="bg-white p-6 rounded-none border border-[#1A3C34]/10 shadow-sm space-y-2">
+              <div class="text-[#F9D423] p-2 bg-[#1A3C34] w-fit mb-2 flex justify-center items-center"><i data-lucide="users" class="w-5 h-5"></i></div>
+              <h4 class="font-display font-black text-sm tracking-tight text-[#1A3C34] uppercase" id="about-achievement3-title">
+                PickMe Powered
+              </h4>
+              <p class="text-xs text-[#4A5D4E] leading-relaxed" id="about-achievement3-desc">
+                Optimized logistics and dispatch tunnels so that you receive fresh button mushrooms within hours of picking!
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Detailed quality standards line -->
+        <section class="bg-[#1A3C34] text-[#FAF9F6] rounded-none p-8 md:p-12 space-y-8 border border-[#1A3C34]">
+          <div class="text-center max-w-xl mx-auto space-y-2">
+            <span class="text-xs uppercase tracking-widest text-[#D4A373] font-black font-mono" id="about-quality-tagline">
+              Our Quality Loop
+            </span>
+            <h2 class="font-display text-2xl md:text-4xl font-black uppercase tracking-tighter text-white" id="about-quality-title">
+              Primacy in Hygiene & Clean Nutrition
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-6 text-center">
+            <div class="space-y-2.5">
+              <div class="mx-auto bg-[#FAF9F6]/10 text-[#D4A373] w-12 h-12 rounded-none flex items-center justify-center font-black font-mono text-sm border border-[#FAF9F6]/10">01</div>
+              <h5 class="font-black text-white text-sm uppercase tracking-wider" data-translate="step1Title">Ethical Sourcing</h5>
+              <p class="text-xs text-stone-300 leading-relaxed" data-translate="step1Desc">We buy small-holder homegrown crops directly on fair-trade lines.</p>
+            </div>
+
+            <div class="space-y-2.5">
+              <div class="mx-auto bg-[#FAF9F6]/10 text-[#D4A373] w-12 h-12 rounded-none flex items-center justify-center font-black font-mono text-sm border border-[#FAF9F6]/10">02</div>
+              <h5 class="font-black text-white text-sm uppercase tracking-wider" id="about-step2-title">Peeled & Sliced</h5>
+              <p class="text-xs text-stone-300 leading-relaxed" id="about-step2-desc">Cleaned thoroughly under spring water, carefully desapped, and sliced into perfect uniform segments.</p>
+            </div>
+
+            <div class="space-y-2.5">
+              <div class="mx-auto bg-[#FAF9F6]/10 text-[#D4A373] w-12 h-12 rounded-none flex items-center justify-center font-black font-mono text-sm border border-[#FAF9F6]/10">03</div>
+              <h5 class="font-black text-white text-sm uppercase tracking-wider" data-translate="step3Title">Hygienic Purity Dry</h5>
+              <p class="text-xs text-stone-300 leading-relaxed" data-translate="step3Desc">Protected inside hygienic dehydration machinery, shielding from dust, moisture, and any organic pests.</p>
+            </div>
+
+            <div class="space-y-2.5">
+              <div class="mx-auto bg-[#FAF9F6]/10 text-[#D4A373] w-12 h-12 rounded-none flex items-center justify-center font-black font-mono text-sm border border-[#FAF9F6]/10">04</div>
+              <h5 class="font-black text-white text-sm uppercase tracking-wider" id="about-step4-title">Oxygen-Absorb Seal</h5>
+              <p class="text-xs text-stone-300 leading-relaxed" id="about-step4-desc">Packed immediately into UV-blocking and food-safe pouches containing natural oxygen-scavenger seals.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Acknowledging traditional notes -->
+        <section class="text-center space-y-4 max-w-2xl mx-auto py-4 border-t border-[#1A3C34]/15">
+          <p class="text-xs font-bold text-[#D4A373] tracking-widest uppercase font-mono" id="about-roots-tagline">
+            Ceylon Traditional Treasures
+          </p>
+          <h3 class="font-display font-black text-2xl text-[#1A3C34] uppercase tracking-tighter" id="about-roots-title">
+            Handcrafted Organics for Sri Lankan Homes
+          </h3>
+          <p class="text-stone-500 text-xs leading-relaxed max-w-lg mx-auto" id="about-roots-desc">
+            With Kakulu Malli, there are no artificial ripening hormones, sulfurous chemical bleaches, or cheap dynamic additives. Just pure crops prepared under climate tunnels and dehydrated properly to support local farms in Sri Lanka.
+          </p>
+        </section>
+
+      </div>
+
+
+      <!-- ==================== CONTACT SECTION ==================== -->
+      <div id="sec-contact" class="section-container space-y-16 hidden">
+        
+        <!-- Header -->
+        <div class="text-center md:text-left space-y-3">
+          <span class="text-xs uppercase tracking-widest text-[#D4A373] font-black font-mono" data-translate="contactTagline">Get in Touch with Kakulu Malli</span>
+          <h1 class="font-display text-4xl md:text-6xl font-black tracking-tighter text-[#1A3C34] uppercase" data-translate="contactTitle">We'd Love to Hear From You</h1>
+          <p class="text-[#4A5D4E] text-sm max-w-2xl leading-relaxed font-normal" data-translate="contactDesc">
+            Have wholesale inquiries, bulk dehydrated fruit requests, or questions regarding our instant PickMe coverage? Drop us a line—we respond fast.
+          </p>
+        </div>
+
+        <!-- split coords -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+          
+          <!-- HQ Details side -->
+          <div class="lg:col-span-5 space-y-6">
+            <div class="bg-[#F9F7F2] p-8 rounded-none border border-[#1A3C34]/10 shadow-sm space-y-4">
+              <h3 class="font-display font-black text-xl text-[#1A3C34] uppercase tracking-tight" data-translate="officeTitle">Operations Office</h3>
+              <p class="text-[#4A5D4E] text-xs leading-relaxed" data-translate="officeDesc">
+                Our packaging and delivery consolidation desk manages rapid fresh dispatches across Colombo and immediate Gampaha outskirts.
+              </p>
+
+              <div class="space-y-4 pt-4 border-t border-[#1A3C34]/10">
+                <div class="flex gap-3.5 items-start">
+                  <div class="text-white bg-[#1A3C34] p-2.5 rounded-none shrink-0 border border-[#1A3C34]/10 flex items-center justify-center">
+                    <i data-lucide="map-pin" class="w-4 h-4"></i>
+                  </div>
+                  <div>
+                    <p class="text-xs font-bold uppercase tracking-wider text-[#1A3C34]" data-translate="hqLabel">Distribution HQ</p>
+                    <p class="text-xs text-[#4A5D4E] mt-0.5" data-translate="hqAddress">No. 118, Kandy Road, Kadawatha, Sri Lanka.</p>
+                  </div>
+                </div>
+
+                <div class="flex gap-3.5 items-start">
+                  <div class="text-white bg-[#1A3C34] p-2.5 rounded-none shrink-0 border border-[#1A3C34]/10 flex items-center justify-center">
+                    <i data-lucide="phone" class="w-4 h-4"></i>
+                  </div>
+                  <div>
+                    <p class="text-xs font-bold uppercase tracking-wider text-[#1A3C34]" data-translate="hotlineLabel">Direct Delivery Hotline</p>
+                    <p class="text-xs text-[#4A5D4E] mt-0.5" data-translate="hotlineNum">+94 77 248 1902</p>
+                  </div>
+                </div>
+
+                <div class="flex gap-3.5 items-start">
+                  <div class="text-white bg-[#1A3C34] p-2.5 rounded-none shrink-0 border border-[#1A3C34]/10 flex items-center justify-center">
+                    <i data-lucide="mail" class="w-4 h-4"></i>
+                  </div>
+                  <div>
+                    <p class="text-xs font-bold uppercase tracking-wider text-[#1A3C34]" data-translate="emailLabel">Email Inquiries</p>
+                    <p class="text-xs text-[#4A5D4E] mt-0.5 font-mono" data-translate="emailVal">hello@kakulumalli.com</p>
+                  </div>
+                </div>
+
+                <div class="flex gap-3.5 items-start">
+                  <div class="text-white bg-[#1A3C34] p-2.5 rounded-none shrink-0 border border-[#1A3C34]/10 flex items-center justify-center">
+                    <i data-lucide="clock" class="w-4 h-4"></i>
+                  </div>
+                  <div>
+                    <p class="text-xs font-bold uppercase tracking-wider text-[#1A3C34]" data-translate="supportHoursLabel">Support Hours</p>
+                    <p class="text-xs text-[#4A5D4E] mt-0.5" data-translate="supportHoursVal">Monday – Sunday: 8:00 AM – 8:00 PM</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Retail Cravings card -->
+            <div class="bg-[#F9D423] p-6 rounded-none text-stone-950 space-y-3 border border-[#1A3C34]/10">
+              <h4 class="font-display font-black text-lg uppercase tracking-tight" data-translate="lookingToBuyTitle">Looking to Buy Right Now?</h4>
+              <p class="text-stone-850 text-xs leading-relaxed" data-translate="lookingToBuyDesc">
+                Wholesale inquiries can take up to 24 hours. For retail cravings of Fresh Button Mushrooms or crunchy Banana Chips to satisfy your evening snack time, search for **Kakulu Malli** on the PickMe Food app immediately!
+              </p>
+              <a href="https://pickme.lk/services/food/#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-stone-950 underline leading-none pt-1 hover:text-[#1A3C34] transition">
+                <span data-translate="launchPortal">Launch PickMe Sri Lanka portal</span>
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- WhatsApp Direct box -->
+          <div class="lg:col-span-7 bg-[#1A3C34] text-[#FAF9F6] p-8 rounded-none border-2 border-[#1A3C34] shadow-md space-y-8 flex flex-col justify-between">
+            <div class="space-y-6">
+              <div class="inline-block bg-[#FAF9F6] text-[#1A3C34] px-4 py-1.5 font-mono text-[10px] uppercase font-black tracking-widest" data-translate="instantAssistance">
+                INSTANT ASSISTANCE
+              </div>
+              
+              <div class="space-y-3">
+                <h3 class="font-display font-black text-3xl md:text-4xl text-white uppercase tracking-tighter leading-none" data-translate="whatsAppMainTitle">
+                  CONTACT KAKULU MALLI VIA WHATSAPP
+                </h3>
+                <p class="text-stone-300 text-sm leading-relaxed" data-translate="whatsAppDesc">
+                  We have moved our contact point entirely onto WhatsApp to guarantee rapid, human support for all retail, wholesale, and distributor inquiries. Skip the forms and talk to us directly!
+                </p>
+              </div>
+
+              <div class="bg-[#FAF9F6]/10 p-6 border border-[#FAF9F6]/15 space-y-4">
+                <p class="text-[#F9D423] font-mono text-xs font-bold uppercase tracking-widest flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-[#F9D423] animate-ping"></span>
+                  <span data-translate="customerSupportNum">Customer Support Number</span>
+                </p>
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div>
+                    <span class="text-xs text-stone-300 block font-bold tracking-wider uppercase" data-translate="hotlineLabel">Direct Delivery Hotline</span>
+                    <span class="font-mono text-xl md:text-2xl font-black text-white tracking-tight" data-translate="hotlineNum">
+                      +94 77 248 1902
+                    </span>
+                  </div>
+                  
+                  <a href="https://wa.me/94772481902" target="_blank" rel="noopener noreferrer" class="bg-[#F9D423] hover:bg-[#ffe043] text-stone-950 font-black text-xs uppercase tracking-widest py-3.5 px-6 rounded-none flex items-center justify-center gap-2 transition duration-200 shadow-md whitespace-nowrap">
+                    <i data-lucide="message-square" class="w-4 h-4 animate-bounce"></i>
+                    <span data-translate="chatOnWhatsApp">CHAT ON WHATSAPP</span>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Perks -->
+              <div class="space-y-2 pt-2">
+                <p class="text-xs font-black uppercase tracking-wider text-[#D4A373]" data-translate="whyWhatsApp">Why use WhatsApp?</p>
+                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-xs text-stone-300">
+                  <li class="flex items-start gap-2">
+                    <span class="text-[#F9D423] font-bold">•</span>
+                    <span data-translate="why1">Direct updates on seasonal stocks</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="text-[#F9D423] font-bold">•</span>
+                    <span data-translate="why2">Instant wholesale bulk quotes</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="text-[#F9D423] font-bold">•</span>
+                    <span data-translate="why3">Custom packaging options</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="text-[#F9D423] font-bold">•</span>
+                    <span data-translate="why4">Express regional dispatch help</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Hotline warning tag -->
+            <div class="bg-stone-850 p-4 border border-stone-800 text-xs text-stone-400 mt-4" data-translate="replyTime">
+              Normally replies in under 15 minutes during support hours.
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </main>
+
+
+    <!-- 3. FOOTER BLOCK -->
+    <footer class="bg-stone-900 text-stone-300 border-t border-stone-850 mt-16 w-full">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 space-y-12">
+        
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+          
+          <!-- Bio Col -->
+          <div class="md:col-span-2 space-y-4">
+            <div class="flex items-center gap-2">
+              <div class="bg-emerald-950 p-2 rounded-lg text-[#FDAF17] inline-block flex items-center justify-center">
+                <i data-lucide="leaf" class="w-5 h-5"></i>
+              </div>
+              <span class="font-display text-lg font-extrabold tracking-tight text-white">
+                KAKULU MALLI
+              </span>
+            </div>
+            <p class="text-xs text-stone-400 max-w-sm leading-relaxed" data-translate="footerDesc">
+              Empowering culinary traditions with pure, hygienic, non-additive food alternatives. Cultivating Colombo's choice mushrooms and slow-dried local garden fruits.
+            </p>
+            <div class="text-xs text-stone-500 font-mono flex flex-wrap items-center gap-2">
+              <span>© <span id="footer-year">2026</span> Kakulu Malli Foodworks.</span>
+              <span data-translate="footerRights">All rights reserved.</span>
+            </div>
+          </div>
+
+          <!-- Quick Navigation Links -->
+          <div>
+            <h4 class="font-display font-medium text-white text-xs uppercase tracking-widest mb-4 font-bold" data-translate="navProducts">Products</h4>
+            <ul class="space-y-2.5 text-xs">
+              <li>
+                <button data-nav="home" class="hover:text-white transition cursor-pointer text-left font-semibold">
+                  <span data-translate="navHome">Home</span>
+                </button>
+              </li>
+              <li>
+                <button data-nav="products" class="hover:text-white transition cursor-pointer text-left font-semibold">
+                  <span data-translate="navProducts">Products</span>
+                </button>
+              </li>
+              <li>
+                <button data-nav="about" class="hover:text-white transition cursor-pointer text-left font-semibold">
+                  <span data-translate="navAbout">About Us</span>
+                </button>
+              </li>
+              <li>
+                <button data-nav="contact" class="hover:text-white transition cursor-pointer text-left font-semibold">
+                  <span data-translate="navContact">Contact Us</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Social connection & dispatch tag -->
+          <div class="space-y-4">
+            <h4 class="font-display font-medium text-white text-xs uppercase tracking-widest font-bold" data-translate="footerConnectTitle">Connect</h4>
+            <p class="text-xs text-stone-400" data-translate="footerConnectDesc">
+              Ask us any questions on WhatsApp or social handles.
+            </p>
+            <div class="flex gap-3 text-stone-400">
+              <a href="#facebook" class="hover:text-amber-400 transition" aria-label="Facebook">
+                <i data-lucide="facebook" class="w-[18px] h-[18px]"></i>
+              </a>
+              <a href="#instagram" class="hover:text-amber-400 transition" aria-label="Instagram">
+                <i data-lucide="instagram" class="w-[18px] h-[18px]"></i>
+              </a>
+              <a href="#whatsapp" class="hover:text-amber-400 transition" aria-label="Chat">
+                <i data-lucide="message-square" class="w-[18px] h-[18px]"></i>
+              </a>
+            </div>
+            
+            <div class="bg-stone-800 p-3 rounded-lg border border-stone-750 text-[10px] text-stone-400 flex items-center gap-2">
+              <div class="w-1.5 h-1.5 bg-[#FDAF17] rounded-full animate-ping"></div>
+              <span data-translate="footerBannerNote">Order via Kakulu Malli on PickMe Food Sri Lanka!</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Footnotes -->
+        <div class="pt-8 border-t border-stone-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-[10px] text-stone-500 font-mono">
+          <div data-translate="footerSubLeft">
+            Designed with premium focus on health, sustainability, and high-fidelity aesthetics.
+          </div>
+          <div data-translate="footerSubRight">
+            Sri Lanka, Indian Ocean.
+          </div>
+        </div>
+
+      </div>
+    </footer>
+
+    <!-- Main dynamic business logics scripts embedded -->
+    <!-- For Vite development and production bundling: -->
+    <script type="module" src="./src/main.js"></script>
+
+    <!-- Fallback for direct offline / downloaded file:/// protocol usage -->
+    <script>
+      (function() {
+        if (window.location.protocol === 'file:') {
+          console.log('Running directly via file:// protocol. Activating safe script loader fallback...');
+          const moduleScript = document.querySelector('script[type="module"][src*="main.js"]');
+          if (moduleScript) {
+            moduleScript.remove();
+          }
+          const scr = document.createElement('script');
+          scr.src = './src/main.js';
+          scr.defer = true;
+          document.body.appendChild(scr);
+        }
+      })();
+    </script>
+  </body>
+</html>
